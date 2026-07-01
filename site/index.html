@@ -3,19 +3,47 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Baobab — l'usine à applications full-stack mobiles pour Claude Code</title>
-<meta name="description" content="Baobab génère une app mobile 100% réelle : React + Capacitor (Android & iOS), Laravel, MySQL, Redis, Adminer en Docker. Un skill Claude Code signé ICONEDOR, Ouagadougou." />
-<meta property="og:title" content="Baobab — apps full-stack réelles, en une commande" />
-<meta property="og:description" content="React + Capacitor + Laravel + MySQL/Redis/Adminer en Docker. Zéro mock. Par ICONEDOR SARL." />
+<title>Baobab — générateur d'apps React, Capacitor &amp; Laravel | ICONEDOR</title>
+<meta name="description" content="Baobab est un skill Claude Code qui génère une app mobile 100% réelle : React + Capacitor (Android &amp; iOS), Laravel, MySQL, Redis et Adminer en Docker. Gratuit, open source, signé ICONEDOR à Ouagadougou." />
+<meta name="keywords" content="Baobab, Claude Code, skill, générateur d'application, React, Capacitor, Laravel, Docker, Android, iOS, ICONEDOR, Burkina Faso, développement mobile" />
+<meta name="author" content="Prince BILOGO — ICONEDOR SARL" />
+<link rel="canonical" href="https://iconedor.com/baobab/" />
+<meta name="robots" content="index, follow" />
+<!-- Open Graph / Twitter -->
 <meta property="og:type" content="website" />
+<meta property="og:title" content="Baobab — apps full-stack réelles, en une commande" />
+<meta property="og:description" content="React + Capacitor (Android &amp; iOS) + Laravel + MySQL/Redis/Adminer en Docker. Zéro mock. Un skill Claude Code par ICONEDOR." />
+<meta property="og:url" content="https://iconedor.com/baobab/" />
+<meta property="og:image" content="https://iconedor.com/baobab/assets/phone-dev.jpg" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Baobab — apps full-stack réelles, en une commande" />
+<meta name="twitter:description" content="React + Capacitor + Laravel + MySQL/Redis/Adminer en Docker. Zéro mock. Par ICONEDOR." />
+<meta name="twitter:image" content="https://iconedor.com/baobab/assets/phone-dev.jpg" />
+<meta name="theme-color" content="#160f38" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- SEO : données structurées -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"Baobab","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Skill Claude Code qui génère une application mobile full-stack réelle : React + Capacitor (Android et iOS), Laravel, MySQL, Redis et Adminer en Docker.","url":"https://github.com/princebilogocode/baobab","downloadUrl":"https://github.com/princebilogocode/baobab","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"ICONEDOR SARL","url":"https://iconedor.com"}},
+ {"@type":"Organization","name":"ICONEDOR SARL","url":"https://iconedor.com","slogan":"L'aube digitale de votre entreprise","description":"Studio de transformation numérique, développement web et applications mobiles.","address":{"@type":"PostalAddress","addressLocality":"Ouagadougou","addressCountry":"BF"},"founder":{"@type":"Person","name":"Prince BILOGO"},"telephone":"+22673803873"},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Baobab est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Baobab est open source sous licence MIT. Téléchargez-le, utilisez-le et modifiez-le librement."}},
+  {"@type":"Question","name":"Puis-je publier sur iOS sans posséder de Mac ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le workflow CI GitHub Actions fourni construit l'IPA sur un runner macOS. Vous shippez iOS depuis Windows."}},
+  {"@type":"Question","name":"Faut-il installer PHP ou MySQL sur ma machine ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tout tourne dans Docker : Laravel, MySQL, Redis et Adminer démarrent en une commande."}},
+  {"@type":"Question","name":"Baobab génère-t-il de fausses données ?","acceptedAnswer":{"@type":"Answer","text":"Non. Chaque écran lit et écrit une vraie base MySQL. Aucun mock, aucun faux appel réseau."}}
+ ]}
+]}
+</script>
+
 <style>
   :root{
-    --night:#160f38; --night2:#221654; --plum:#4a2a86;
+    --night:#160f38; --night2:#221654;
     --primary:#E8521A; --amber:#F7A11A; --gold:#F5C842;
-    --cream:#FFF6EE; --ink:#1a1430; --muted:#6b6485;
+    --cream:#FFF6EE; --ink:#1a1430; --muted:#645d7e;
     --card:#ffffff; --line:rgba(26,20,48,.10);
     --radius:20px; --maxw:1120px;
     --dawn:linear-gradient(180deg,#160f38 0%,#3a1e63 34%,#8c3a5e 58%,#e0662a 82%,#f7a11a 100%);
@@ -26,123 +54,150 @@
   html{scroll-behavior:smooth}
   body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  img,svg{display:block;max-width:100%}
+  img{display:block;max-width:100%}
+  h1,h2,h3,h4{margin:0}
   .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
-  .display{font-family:var(--display);font-weight:600;line-height:1.05;letter-spacing:-.01em}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;will-change:transform}
+  .display{font-family:var(--display);font-weight:600;line-height:1.06;letter-spacing:-.01em}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--primary)}
+  .i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .i-fill{fill:currentColor;stroke:none}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;cursor:pointer;border:0}
+  .btn .i{width:19px;height:19px}
   .btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 26px rgba(232,82,26,.34)}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(232,82,26,.42)}
-  .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.30)}
   .btn-ghost:hover{background:rgba(255,255,255,.18)}
   .btn-dark{background:var(--ink);color:#fff}
   .btn-dark:hover{transform:translateY(-2px)}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(140%) blur(8px);background:rgba(22,15,56,.72);border-bottom:1px solid rgba(255,255,255,.08)}
+  header{position:sticky;top:0;z-index:50;background:rgba(19,13,48,.94);border-bottom:1px solid rgba(255,255,255,.09)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--display);font-weight:700;font-size:20px}
-  .brand .leaf{font-size:22px}
+  .brand{display:flex;align-items:center;gap:9px;color:#fff;font-family:var(--display);font-weight:700;font-size:20px}
+  .brand .i{color:var(--gold);width:24px;height:24px}
   .nav-links{display:flex;align-items:center;gap:26px}
   .nav-links a{color:rgba(255,255,255,.82);font-size:14.5px;font-weight:500}
   .nav-links a:hover{color:#fff}
   .nav .btn{padding:9px 16px;font-size:14px}
-  .burger{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+  .burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
 
-  /* Hero */
   .hero{position:relative;background:var(--dawn);color:#fff;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:70px 0 90px}
-  .hero h1{font-size:clamp(34px,5.4vw,60px);margin:16px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:66px 0 84px}
+  .hero h1{font-size:clamp(33px,5.2vw,58px);margin:16px 0 0}
   .hero h1 .accent{color:var(--gold)}
-  .hero p.lead{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.86);max-width:33ch;margin:18px 0 28px}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.88);max-width:36ch;margin:18px 0 26px}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-  .trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;color:rgba(255,255,255,.72);font-size:13.5px}
+  .trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;color:rgba(255,255,255,.82);font-size:13.5px}
   .trust span{display:inline-flex;align-items:center;gap:7px}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .trust .i{width:17px;height:17px;color:var(--gold)}
 
-  /* Baobab scene */
   .scene{position:relative;min-height:380px;display:flex;align-items:flex-end;justify-content:center}
-  .sun{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#FFE39A 0%,#F7A11A 45%,rgba(247,161,26,0) 70%);filter:blur(2px)}
+  .sun{position:absolute;top:6%;left:50%;transform:translateX(-50%);width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#FFE39A 0%,#F7A11A 45%,rgba(247,161,26,0) 70%);filter:blur(2px)}
   .baobab{position:relative;width:100%;max-width:420px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
   .float{animation:float 7s ease-in-out infinite}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  .chip{position:absolute;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.22);white-space:nowrap}
-  .chip.c1{top:16%;left:-4%} .chip.c2{top:30%;right:-6%} .chip.c3{bottom:34%;left:-8%} .chip.c4{bottom:20%;right:-4%}
+  .chip{position:absolute;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);color:var(--ink);font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.22);white-space:nowrap}
+  .chip .i{width:15px;height:15px;color:var(--primary)}
+  .chip.c1{top:15%;left:-4%} .chip.c2{top:31%;right:-6%} .chip.c3{bottom:34%;left:-8%} .chip.c4{bottom:19%;right:-3%}
 
-  /* Sections */
-  section{padding:78px 0}
-  .sec-head{max-width:640px;margin:0 auto 46px;text-align:center}
+  section{padding:76px 0}
+  .sec-head{max-width:660px;margin:0 auto 44px;text-align:center}
   .sec-head h2{font-size:clamp(26px,3.6vw,40px);margin:12px 0 10px}
   .sec-head p{color:var(--muted);font-size:16.5px;margin:0}
 
-  /* Stack marquee */
-  .stackbar{background:var(--ink);color:#fff;padding:20px 0}
-  .stack-row{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center}
-  .stack-row b{font-weight:700} .stack-row .s{opacity:.55;font-size:14px}
+  /* Stats */
+  .stats{background:var(--ink);color:#fff}
+  .stats .row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;padding:30px 0}
+  .stat .n{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,36px);color:var(--gold)}
+  .stat .l{font-size:13.5px;color:rgba(255,255,255,.72)}
+
+  .stackbar{background:#0f0b24;color:#fff;padding:20px 0}
+  .stack-row{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center}
+  .stack-row .s{opacity:.6;font-size:14px}
   .pill{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:600}
 
-  /* Features */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .18s ease,box-shadow .18s ease}
   .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(26,20,48,.10)}
-  .card .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#FFE9D8,#FFD9C2);margin-bottom:14px}
-  .card h3{margin:0 0 6px;font-size:18px}
+  .card .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#FFE9D8,#FFD3BE);color:var(--primary);margin-bottom:14px}
+  .card .ic .i{width:24px;height:24px}
+  .card h3{font-size:18px;margin-bottom:6px}
   .card p{margin:0;color:var(--muted);font-size:14.5px}
 
-  /* Command */
-  .cmd{background:#14102b;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.08);max-width:820px;margin:0 auto;box-shadow:0 24px 60px rgba(20,16,43,.30)}
+  /* Showcase with real image */
+  .showcase{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .showcase .media{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 26px 60px rgba(26,20,48,.22);aspect-ratio:3/2;border:1px solid var(--line)}
+  .showcase .media img{width:100%;height:100%;object-fit:cover}
+  .showcase .badge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;background:rgba(19,13,48,.86);color:#fff;font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:999px}
+  .showcase .badge .i{width:15px;height:15px;color:var(--gold)}
+  .showcase h2{font-size:clamp(24px,3.3vw,36px);margin-bottom:12px}
+  .showcase .lead{color:var(--muted);margin:0 0 18px}
+  .checks{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+  .checks li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+  .checks .i{width:20px;height:20px;color:#16a34a;margin-top:1px}
+
+  .cmd{background:#14102b;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.08);max-width:820px;margin:0 auto;box-shadow:0 24px 60px rgba(20,16,43,.28)}
   .cmd .bar{display:flex;gap:7px;padding:13px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07)}
   .cmd .bar i{width:11px;height:11px;border-radius:50%}
   .cmd .bar i:nth-child(1){background:#ff5f56}.cmd .bar i:nth-child(2){background:#ffbd2e}.cmd .bar i:nth-child(3){background:#27c93f}
   .cmd pre{margin:0;padding:22px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75;color:#e8e6f5}
   .cmd .p{color:#7cf1a8}.cmd .f{color:var(--gold)}.cmd .c{color:#8b86a8}
 
-  /* Steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .step .n{font-family:var(--display);font-weight:700;font-size:28px;color:var(--primary)}
-  .step h4{margin:6px 0 6px;font-size:16px}.step p{margin:0;color:var(--muted);font-size:14px}
+  .step h3{font-size:16px;margin:6px 0}.step p{margin:0;color:var(--muted);font-size:14px}
 
-  /* Real band */
-  .real{background:var(--night);color:#fff;border-radius:28px;padding:52px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-  .real h2{font-size:clamp(24px,3.4vw,36px);margin:0 0 12px}
-  .real p{color:rgba(255,255,255,.82);margin:0 0 10px}
-  .checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-  .checks li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 15px;font-size:14.5px}
-  .checks .tick{color:var(--gold);font-weight:800}
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 20px}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 0;font-weight:600;font-size:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .i{color:var(--primary);transition:transform .2s ease}
+  .faq details[open] summary .i{transform:rotate(45deg)}
+  .faq p{margin:0 0 17px;color:var(--muted);font-size:14.5px}
 
   /* ICONEDOR */
-  .iconedor{background:linear-gradient(135deg,#160f38,#3a1e63 60%,#8c3a5e);color:#fff;border-radius:28px;padding:56px;text-align:center;position:relative;overflow:hidden}
-  .iconedor .sun2{position:absolute;bottom:-90px;left:50%;transform:translateX(-50%);width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(247,161,26,.5),rgba(247,161,26,0) 70%)}
-  .iconedor h2{font-size:clamp(26px,3.6vw,38px);margin:10px 0}
-  .iconedor .tag{font-family:var(--display);font-style:italic;color:var(--gold);font-size:19px}
-  .iconedor p{color:rgba(255,255,255,.86);max-width:56ch;margin:14px auto 24px;position:relative}
+  .iconedor{display:grid;grid-template-columns:.92fr 1.08fr;gap:0;border-radius:28px;overflow:hidden;box-shadow:0 26px 60px rgba(26,20,48,.18)}
+  .iconedor .photo{position:relative;min-height:340px}
+  .iconedor .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .iconedor .body{background:linear-gradient(135deg,#160f38,#3a1e63 60%,#8c3a5e);color:#fff;padding:46px}
+  .iconedor .tag{font-family:var(--display);font-style:italic;color:var(--gold);font-size:19px;margin:6px 0 0}
+  .iconedor h2{font-size:clamp(25px,3.4vw,36px);margin:8px 0}
+  .iconedor p{color:rgba(255,255,255,.88);margin:12px 0 22px}
+  .iconedor .loc{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-size:13px;font-weight:600}
+  .iconedor .loc .i{width:16px;height:16px}
 
-  /* Final */
   .final{text-align:center}
-  .final h2{font-size:clamp(28px,4vw,44px);margin:0 0 12px}
+  .final h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
   .final p{color:var(--muted);max-width:48ch;margin:0 auto 26px}
 
-  /* Footer */
-  footer{background:var(--ink);color:rgba(255,255,255,.72);padding:44px 0}
-  .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+  footer{background:var(--ink);color:rgba(255,255,255,.72);padding:42px 0}
+  .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-start}
   .foot a{color:#fff;font-weight:600}
-  .foot .muted{font-size:13.5px}
+  .foot .brand{margin-bottom:8px}
+  .foot .muted{font-size:13.5px;line-height:1.9}
+  .foot .links{display:flex;gap:16px;align-items:center}
+  .foot .links a{display:inline-flex;align-items:center;gap:6px}
 
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
 
   @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr;padding:48px 0 60px}
-    .scene{order:-1;min-height:300px}
+    .hero-grid{grid-template-columns:1fr;padding:44px 0 56px}
+    .scene{order:-1;min-height:290px}
     .grid{grid-template-columns:1fr}
+    .stats .row{grid-template-columns:1fr 1fr;gap:22px 14px}
+    .showcase{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
-    .real{grid-template-columns:1fr;padding:34px}
-    .iconedor{padding:38px 24px}
+    .iconedor{grid-template-columns:1fr}
+    .iconedor .photo{min-height:240px}
+    .iconedor .body{padding:32px 24px}
     .nav-links{display:none}
     .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:14px;background:var(--night);padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
     .burger{display:block}
-    section{padding:56px 0}
+    section{padding:54px 0}
   }
   @media (max-width:480px){ .steps{grid-template-columns:1fr} .hero p.lead{max-width:none} }
   @media (prefers-reduced-motion:reduce){ .float{animation:none} .reveal{transition:none;opacity:1;transform:none} html{scroll-behavior:auto} }
@@ -150,17 +205,39 @@
 </head>
 <body>
 
+<!-- Bibliothèque d'icônes SVG (Lucide, MIT) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+ <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+ <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a1 1 0 0 1 3 3l-9 9-3.9 1 1-3.9z"/></symbol>
+ <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
+ <symbol id="i-git" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+ <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></symbol>
+ <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="leaf">🌳</span> Baobab</a>
+    <a class="brand" href="#top"><svg class="i i-fill"><use href="#i-leaf"/></svg> Baobab</a>
     <nav class="nav-links" id="menu">
       <a href="#features">Fonctionnalités</a>
-      <a href="#stack">Stack</a>
+      <a href="#showcase">Le réel</a>
       <a href="#how">Comment ça marche</a>
+      <a href="#faq">FAQ</a>
       <a href="#iconedor">ICONEDOR</a>
-      <a class="btn btn-primary" href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener">⭐ GitHub</a>
+      <a class="btn btn-primary" href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> GitHub</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="i" style="width:26px;height:26px"><use href="#i-plus"/></svg></button>
   </div>
 </header>
 
@@ -170,62 +247,58 @@
   <section class="hero" style="padding:0">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">🌍 Skill Claude Code · par ICONEDOR</span>
-        <h1 class="display">Une commande.<br>Une app mobile <span class="accent">100% réelle.</span></h1>
-        <p class="lead">React + Capacitor (Android &amp; iOS), Laravel, MySQL, Redis et Adminer en Docker. Zéro mock, de vraies fonctions natives, un design qui se vend.</p>
+        <span class="eyebrow"><svg class="i"><use href="#i-leaf"/></svg> Skill Claude Code, signé ICONEDOR</span>
+        <h1 class="display">Une commande.<br>Une app mobile <span class="accent">qui tourne pour de vrai.</span></h1>
+        <p class="lead">Baobab construit le backend, l'app React et le build mobile Android et iOS. Vraies fonctions natives, vraie base de données, zéro donnée bidon.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener">⬇️ Télécharger sur GitHub</a>
-          <a class="btn btn-ghost" href="https://iconedor.com" target="_blank" rel="noopener">🌐 Voir ICONEDOR</a>
+          <a class="btn btn-primary" href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg> Télécharger sur GitHub</a>
+          <a class="btn btn-ghost" href="https://iconedor.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg> Voir ICONEDOR</a>
         </div>
         <div class="trust">
-          <span><i class="dot"></i> Android &amp; iOS</span>
-          <span><i class="dot"></i> Caméra · GPS · Push</span>
-          <span><i class="dot"></i> Sans mock, du vrai backend</span>
+          <span><svg class="i"><use href="#i-check"/></svg> Android &amp; iOS</span>
+          <span><svg class="i"><use href="#i-check"/></svg> Caméra, GPS, Push</span>
+          <span><svg class="i"><use href="#i-check"/></svg> Backend Docker réel</span>
         </div>
       </div>
       <div class="scene">
         <div class="sun float"></div>
-        <svg class="baobab float" viewBox="0 0 420 360" role="img" aria-label="Baobab au lever du jour">
-          <!-- ground -->
+        <svg class="baobab float" viewBox="0 0 420 360" role="img" aria-label="Illustration d'un baobab au lever du jour, symbole de Baobab">
           <ellipse cx="210" cy="336" rx="180" ry="16" fill="rgba(0,0,0,.28)"/>
-          <!-- roots -->
           <path d="M210 300 C180 320 150 326 120 332 M210 300 C240 320 270 326 300 332 M210 305 C205 325 200 330 195 336 M210 305 C215 325 220 330 225 336" stroke="#0e0a24" stroke-width="7" fill="none" stroke-linecap="round"/>
-          <!-- trunk -->
           <path d="M186 305 C182 250 180 210 190 170 L232 170 C242 210 240 250 236 305 C226 316 196 316 186 305 Z" fill="#0e0a24"/>
-          <!-- branches -->
           <g stroke="#0e0a24" stroke-width="9" stroke-linecap="round" fill="none">
-            <path d="M205 176 C170 150 130 150 96 140"/>
-            <path d="M212 172 C250 150 290 150 326 138"/>
-            <path d="M210 172 C205 132 200 108 196 86"/>
-            <path d="M208 176 C235 140 255 122 276 104"/>
-            <path d="M206 176 C150 158 120 132 100 112"/>
+            <path d="M205 176 C170 150 130 150 96 140"/><path d="M212 172 C250 150 290 150 326 138"/>
+            <path d="M210 172 C205 132 200 108 196 86"/><path d="M208 176 C235 140 255 122 276 104"/><path d="M206 176 C150 158 120 132 100 112"/>
           </g>
-          <!-- foliage tufts -->
           <g fill="#0e0a24">
-            <circle cx="92" cy="136" r="20"/><circle cx="330" cy="134" r="20"/>
-            <circle cx="194" cy="80" r="22"/><circle cx="280" cy="100" r="18"/><circle cx="98" cy="108" r="17"/>
-            <circle cx="140" cy="120" r="14"/><circle cx="300" cy="120" r="14"/>
+            <circle cx="92" cy="136" r="20"/><circle cx="330" cy="134" r="20"/><circle cx="194" cy="80" r="22"/>
+            <circle cx="280" cy="100" r="18"/><circle cx="98" cy="108" r="17"/><circle cx="140" cy="120" r="14"/><circle cx="300" cy="120" r="14"/>
           </g>
         </svg>
-        <span class="chip c1">📱 Android &amp; iOS</span>
-        <span class="chip c2">🐳 Docker</span>
-        <span class="chip c3">🗄️ MySQL · Redis</span>
-        <span class="chip c4">⚡ 60 fps</span>
+        <span class="chip c1"><svg class="i"><use href="#i-smartphone"/></svg> Android &amp; iOS</span>
+        <span class="chip c2"><svg class="i"><use href="#i-box"/></svg> Docker</span>
+        <span class="chip c3"><svg class="i"><use href="#i-database"/></svg> MySQL · Redis</span>
+        <span class="chip c4"><svg class="i"><use href="#i-zap"/></svg> 60 fps</span>
       </div>
     </div>
   </section>
 
-  <!-- STACK BAR -->
-  <div class="stackbar" id="stack">
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap row">
+      <div class="stat"><div class="n">2</div><div class="l">plateformes, Android &amp; iOS</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">fonctions natives prêtes</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">mock, 100% branché</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">commande pour démarrer</div></div>
+    </div>
+  </div>
+
+  <!-- STACK -->
+  <div class="stackbar">
     <div class="wrap stack-row">
       <span class="s">Une seule stack, entièrement câblée :</span>
-      <span class="pill">React + TypeScript</span>
-      <span class="pill">Capacitor</span>
-      <span class="pill">Laravel 11</span>
-      <span class="pill">MySQL</span>
-      <span class="pill">Redis</span>
-      <span class="pill">Adminer</span>
-      <span class="pill">Docker</span>
+      <span class="pill">React + TypeScript</span><span class="pill">Capacitor</span><span class="pill">Laravel 11</span>
+      <span class="pill">MySQL</span><span class="pill">Redis</span><span class="pill">Adminer</span><span class="pill">Docker</span>
     </div>
   </div>
 
@@ -233,17 +306,38 @@
   <section id="features">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Ce que Baobab génère</span>
+        <span class="eyebrow"><svg class="i"><use href="#i-sparkles"/></svg> Ce que Baobab génère</span>
         <h2 class="display">Du réel, pas une démo</h2>
         <p>Chaque écran lit et écrit une vraie base. Les fonctions du téléphone marchent pour de bon.</p>
       </div>
       <div class="grid">
-        <div class="card reveal"><div class="ic">🗄️</div><h3>Backend en Docker</h3><p>Laravel 11 + Sanctum, MySQL, Redis et Adminer prêts en une commande. Vos données persistent.</p></div>
-        <div class="card reveal"><div class="ic">📱</div><h3>Mobile natif</h3><p>Caméra, GPS, notifications push, fichiers, haptique via Capacitor, avec repli web propre.</p></div>
-        <div class="card reveal"><div class="ic">🚫</div><h3>Zéro mock</h3><p>Aucune fausse donnée, aucun faux appel réseau. Tout est branché de bout en bout.</p></div>
-        <div class="card reveal"><div class="ic">✍️</div><h3>Contenu anti-IA</h3><p>Des textes humains et un marketing qui convertit, pas du remplissage générique.</p></div>
-        <div class="card reveal"><div class="ic">🎬</div><h3>Animations soignées</h3><p>Framer Motion dans l'app, GSAP sur la vitrine. Le mouvement sert le propos.</p></div>
-        <div class="card reveal"><div class="ic">🤖</div><h3>CI Android + iOS</h3><p>GitHub Actions build l'APK et l'IPA sur un runner macOS. Shippez iOS même sans Mac.</p></div>
+        <article class="card reveal"><div class="ic"><svg class="i"><use href="#i-database"/></svg></div><h3>Backend en Docker</h3><p>Laravel 11 + Sanctum, MySQL, Redis et Adminer prêts en une commande. Vos données persistent.</p></article>
+        <article class="card reveal"><div class="ic"><svg class="i"><use href="#i-smartphone"/></svg></div><h3>Mobile natif</h3><p>Caméra, GPS, notifications push, fichiers et haptique via Capacitor, avec repli web propre.</p></article>
+        <article class="card reveal"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><h3>Zéro mock</h3><p>Aucune fausse donnée, aucun faux appel réseau. Tout est branché de bout en bout.</p></article>
+        <article class="card reveal"><div class="ic"><svg class="i"><use href="#i-pen"/></svg></div><h3>Contenu anti-IA</h3><p>Des textes humains et un marketing qui convertit, pas du remplissage générique.</p></article>
+        <article class="card reveal"><div class="ic"><svg class="i"><use href="#i-sparkles"/></svg></div><h3>Animations soignées</h3><p>Framer Motion dans l'app, GSAP sur la vitrine. Le mouvement sert le propos.</p></article>
+        <article class="card reveal"><div class="ic"><svg class="i"><use href="#i-git"/></svg></div><h3>CI Android + iOS</h3><p>GitHub Actions build l'APK et l'IPA sur un runner macOS. Shippez iOS même sans Mac.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE (real image) -->
+  <section id="showcase" style="padding-top:0">
+    <div class="wrap showcase">
+      <div class="media reveal">
+        <img src="assets/phone-dev.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Développeur construisant une application full-stack sur plusieurs écrans" />
+        <span class="badge"><svg class="i"><use href="#i-shield"/></svg> Vrai code, vraie base</span>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow"><svg class="i"><use href="#i-shield"/></svg> La différence Baobab</span>
+        <h2 class="display">« 100% réel » n'est pas un argument marketing</h2>
+        <p class="lead">La plupart des générateurs livrent une jolie coquille remplie de données bidon. Baobab code la fonctionnalité, la branche à MySQL, et la teste sur un vrai appareil.</p>
+        <ul class="checks">
+          <li><svg class="i"><use href="#i-check"/></svg> Chaque liste vient d'une requête SQL, jamais d'un tableau codé en dur.</li>
+          <li><svg class="i"><use href="#i-check"/></svg> La caméra et le GPS appellent l'appareil, avec repli navigateur.</li>
+          <li><svg class="i"><use href="#i-check"/></svg> Auth par token, upload de fichiers, notifications : réels.</li>
+          <li><svg class="i"><use href="#i-check"/></svg> Démarrage rapide et 60 fps, pensés pour le mobile.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -252,9 +346,9 @@
   <section style="padding-top:0">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="eyebrow">Une ligne suffit</span>
+        <span class="eyebrow"><svg class="i"><use href="#i-zap"/></svg> Une ligne suffit</span>
         <h2 class="display">Dites-le, elle se construit</h2>
-        <p>Le scaffolder avancé installe tout et câble le projet. Vous codez, jamais vous ne stubez.</p>
+        <p>Le scaffolder installe tout et câble le projet. Vous codez, jamais vous ne stubez.</p>
       </div>
       <div class="cmd reveal">
         <div class="bar"><i></i><i></i><i></i></div>
@@ -271,62 +365,55 @@
   <!-- HOW -->
   <section id="how" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Comment ça marche</span>
-        <h2 class="display">Du dossier vide à l'APK</h2>
-      </div>
+      <div class="sec-head reveal"><span class="eyebrow"><svg class="i"><use href="#i-git"/></svg> Comment ça marche</span><h2 class="display">Du dossier vide à l'APK</h2></div>
       <div class="steps">
-        <div class="step reveal"><div class="n">01</div><h4>Installez le skill</h4><p>Copiez Baobab dans <code>~/.claude/skills</code>. Claude Code le détecte.</p></div>
-        <div class="step reveal"><div class="n">02</div><h4>Décrivez l'app</h4><p>« Crée-moi une app de… ». Nom, couleur, plateformes, fonctions natives.</p></div>
-        <div class="step reveal"><div class="n">03</div><h4>Il construit tout</h4><p>Backend réel, écrans branchés, mobile natif, design distinctif.</p></div>
-        <div class="step reveal"><div class="n">04</div><h4>Shippez</h4><p>APK Android et IPA iOS via la CI. Déploiement Docker documenté.</p></div>
+        <div class="step reveal"><div class="n">01</div><h3>Installez le skill</h3><p>Copiez Baobab dans <code>~/.claude/skills</code>. Claude Code le détecte.</p></div>
+        <div class="step reveal"><div class="n">02</div><h3>Décrivez l'app</h3><p>« Crée-moi une app de… ». Nom, couleur, plateformes, fonctions natives.</p></div>
+        <div class="step reveal"><div class="n">03</div><h3>Il construit tout</h3><p>Backend réel, écrans branchés, mobile natif, design distinctif.</p></div>
+        <div class="step reveal"><div class="n">04</div><h3>Shippez</h3><p>APK Android et IPA iOS via la CI. Déploiement Docker documenté.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- REAL -->
-  <section style="padding-top:0">
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
     <div class="wrap">
-      <div class="real reveal">
-        <div>
-          <span class="eyebrow" style="color:var(--gold)">La différence Baobab</span>
-          <h2 class="display">« 100% réel » n'est pas un slogan</h2>
-          <p>La plupart des générateurs livrent une jolie coquille avec des données bidon. Baobab code la fonctionnalité, la branche à MySQL, et la teste sur un vrai appareil.</p>
-          <p>Vous récupérez un projet qui tourne, pas une maquette à finir.</p>
-        </div>
-        <ul class="checks">
-          <li><span class="tick">✓</span> Chaque liste vient d'une requête SQL, jamais d'un tableau codé en dur.</li>
-          <li><span class="tick">✓</span> La caméra et le GPS appellent l'appareil, avec repli navigateur.</li>
-          <li><span class="tick">✓</span> Auth par token, upload de fichiers, notifications : réels.</li>
-          <li><span class="tick">✓</span> Performance pensée mobile : démarrage rapide, 60 fps.</li>
-        </ul>
+      <div class="sec-head reveal"><span class="eyebrow"><svg class="i"><use href="#i-check"/></svg> Questions fréquentes</span><h2 class="display">Ce qu'on nous demande</h2></div>
+      <div class="faq reveal">
+        <details open><summary>Baobab est-il gratuit ?<svg class="i"><use href="#i-plus"/></svg></summary><p>Oui. Baobab est open source sous licence MIT. Téléchargez-le, utilisez-le et modifiez-le librement.</p></details>
+        <details><summary>Puis-je publier sur iOS sans posséder de Mac ?<svg class="i"><use href="#i-plus"/></svg></summary><p>Oui. Le workflow CI GitHub Actions fourni construit l'IPA sur un runner macOS. Vous shippez iOS depuis Windows.</p></details>
+        <details><summary>Faut-il installer PHP ou MySQL sur ma machine ?<svg class="i"><use href="#i-plus"/></svg></summary><p>Non. Tout tourne dans Docker : Laravel, MySQL, Redis et Adminer démarrent en une commande.</p></details>
+        <details><summary>Baobab génère-t-il de fausses données ?<svg class="i"><use href="#i-plus"/></svg></summary><p>Non. Chaque écran lit et écrit une vraie base MySQL. Aucun mock, aucun faux appel réseau.</p></details>
+        <details><summary>Comment installer le skill ?<svg class="i"><use href="#i-plus"/></svg></summary><p>Clonez le dépôt et copiez le dossier dans <code>~/.claude/skills/baobab</code>. Claude Code le détecte automatiquement.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- ICONEDOR -->
+  <!-- ICONEDOR (real image) -->
   <section id="iconedor" style="padding-top:0">
     <div class="wrap">
       <div class="iconedor reveal">
-        <div class="sun2"></div>
-        <span class="eyebrow" style="color:var(--gold);position:relative">🇧🇫 Ouagadougou, Burkina Faso</span>
-        <h2 class="display">ICONEDOR SARL</h2>
-        <p class="tag">« L'aube digitale de votre entreprise »</p>
-        <p>Baobab est né d'applications réelles livrées par ICONEDOR, studio de transformation numérique, de développement web et d'applications mobiles. Un projet d'app, un site, un accompagnement digital pour votre entreprise ?</p>
-        <a class="btn btn-primary" href="https://iconedor.com" target="_blank" rel="noopener" style="position:relative">Découvrir ICONEDOR sur iconedor.com →</a>
+        <div class="photo"><img src="assets/africa-tech.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="L'équipe d'ICONEDOR au travail à Ouagadougou" /></div>
+        <div class="body">
+          <span class="loc"><svg class="i"><use href="#i-pin"/></svg> Ouagadougou, Burkina Faso</span>
+          <h2 class="display">ICONEDOR SARL</h2>
+          <p class="tag">« L'aube digitale de votre entreprise »</p>
+          <p>Baobab est né d'applications réelles livrées par ICONEDOR, studio de transformation numérique, de développement web et d'applications mobiles. Un projet d'app, un site, un accompagnement digital ?</p>
+          <a class="btn btn-primary" href="https://iconedor.com" target="_blank" rel="noopener">Découvrir ICONEDOR sur iconedor.com <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FINAL CTA -->
+  <!-- FINAL -->
   <section class="final">
     <div class="wrap reveal">
-      <span class="eyebrow">Gratuit &amp; open source (MIT)</span>
-      <h2 class="display">Construisez votre prochaine app avec Baobab</h2>
+      <span class="eyebrow"><svg class="i"><use href="#i-star"/></svg> Gratuit &amp; open source (MIT)</span>
+      <h2 class="display">Faites pousser votre prochaine app</h2>
       <p>Téléchargez le skill, lancez une commande, et regardez une vraie app prendre racine.</p>
       <div class="cta-row" style="justify-content:center">
-        <a class="btn btn-primary" href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener">⬇️ Télécharger sur GitHub</a>
-        <a class="btn btn-dark" href="https://github.com/princebilogocode/baobab/archive/refs/heads/main.zip">Télécharger le .zip</a>
+        <a class="btn btn-primary" href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg> Télécharger sur GitHub</a>
+        <a class="btn btn-dark" href="https://github.com/princebilogocode/baobab/archive/refs/heads/main.zip"><svg class="i"><use href="#i-box"/></svg> Télécharger le .zip</a>
       </div>
     </div>
   </section>
@@ -336,22 +423,23 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <div class="brand" style="color:#fff;margin-bottom:6px">🌳 Baobab</div>
-      <div class="muted">Un skill Claude Code par <a href="https://iconedor.com" target="_blank" rel="noopener">ICONEDOR SARL</a> · Licence MIT</div>
+      <div class="brand" style="color:#fff;display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:20px"><svg class="i i-fill" style="color:var(--gold)"><use href="#i-leaf"/></svg> Baobab</div>
+      <div class="muted">Un skill Claude Code par <a href="https://iconedor.com" target="_blank" rel="noopener">ICONEDOR SARL</a> · Licence MIT<br>Photos : Pexels</div>
     </div>
-    <div class="muted" style="text-align:right;line-height:1.9">
+    <div class="muted" style="text-align:right">
       <div><strong style="color:#fff">Prince BILOGO</strong> · +226 73 80 38 73</div>
-      <div><a href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener">GitHub</a> · <a href="https://iconedor.com" target="_blank" rel="noopener">iconedor.com</a></div>
+      <div class="links" style="justify-content:flex-end;margin-top:6px">
+        <a href="https://github.com/princebilogocode/baobab" target="_blank" rel="noopener"><svg class="i"><use href="#i-github"/></svg> GitHub</a>
+        <a href="https://iconedor.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg> iconedor.com</a>
+      </div>
     </div>
   </div>
 </footer>
 
 <script>
-  // Menu mobile
   var burger=document.getElementById('burger'), menu=document.getElementById('menu');
-  burger&&burger.addEventListener('click',function(){menu.classList.toggle('open')});
-  menu&&menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open')});
-  // Reveal au scroll
+  burger&&burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  menu&&menu.addEventListener('click',function(e){if(e.target.closest('a'))menu.classList.remove('open')});
   var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.14});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
