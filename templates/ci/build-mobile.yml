@@ -1,0 +1,120 @@
+# Baobab — CI mobile (Android APK + iOS IPA)
+# Auteur du skill : Prince BILOGO (+226 73 80 38 73) — ICONEDOR SARL, iconedor.com
+#
+# COMMENT L'UTILISER : copie ce fichier dans TON app générée, à
+#   .github/workflows/build-mobile.yml
+# (ne le laisse PAS dans le dépôt du skill — il doit tourner sur le dépôt de l'app).
+# Il suppose l'app web dans le dossier `app/` (layout Baobab). Adapte `working-directory` sinon.
+#
+# Secrets attendus (Repo → Settings → Secrets and variables → Actions) :
+#   VITE_API_URL                 ex: https://api.tondomaine.com/api/v1
+# iOS signé (facultatif — sinon build non signé pour vérifier la compilation) :
+#   IOS_CERTIFICATE_P12_BASE64   certificat de distribution (.p12) encodé base64
+#   IOS_CERTIFICATE_PASSWORD     mot de passe du .p12
+#   IOS_PROVISION_PROFILE_BASE64 profil de provisioning (.mobileprovision) base64
+#   IOS_TEAM_ID                  identifiant d'équipe Apple
+
+name: build-mobile
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+jobs:
+  # ---------------------------------------------------------------- Android
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Install deps
+        run: npm ci
+      - name: Build web bundle
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+      - name: Capacitor sync (android)
+        run: npx cap sync android
+      - name: Assemble APK (debug)
+        working-directory: app/android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-android-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  # -------------------------------------------------------------------- iOS
+  ios:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: app/package-lock.json }
+      - name: Install deps
+        run: npm ci
+      - name: Build web bundle
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ secrets.VITE_API_URL }}
+      - name: Add iOS platform if missing
+        run: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap sync ios
+      # --- Signed build (runs only if the signing secrets are present) ---
+      - name: Import signing assets
+        if: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 != '' }}
+        env:
+          P12: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
+          P12_PWD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
+        run: |
+          KEYCHAIN=$RUNNER_TEMP/app.keychain-db
+          security create-keychain -p "" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "" "$KEYCHAIN"
+          echo "$P12" | base64 --decode > $RUNNER_TEMP/cert.p12
+          security import $RUNNER_TEMP/cert.p12 -k "$KEYCHAIN" -P "$P12_PWD" -T /usr/bin/codesign
+          security list-keychains -d user -s "$KEYCHAIN"
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "$PROFILE" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/app.mobileprovision
+      - name: Archive & export IPA (signed)
+        if: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 != '' }}
+        working-directory: app/ios/App
+        env:
+          TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$TEAM_ID" archive
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>ad-hoc</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>signingStyle</key><string>manual</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/ipa"
+      - name: Upload IPA
+        if: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 != '' }}
+        uses: actions/upload-artifact@v4
+        with: { name: app-ios-ipa, path: ${{ runner.temp }}/ipa/*.ipa, if-no-files-found: error }
+      # --- Unsigned compile check (runs when no signing secrets are set) ---
+      - name: Unsigned build check
+        if: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 == '' }}
+        working-directory: app/ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build
